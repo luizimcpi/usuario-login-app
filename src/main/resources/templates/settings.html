@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{settings.title}">Configurações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<!-- Offcanvas menu -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasMenu" aria-labelledby="offcanvasMenuLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasMenuLabel" th:text="#{menu.title}">Menu</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="list-group">
+      <li class="list-group-item"><a th:href="@{/home}" th:text="#{menu.home}">Home</a></li>
+      <li class="list-group-item active"><a th:href="@{/settings}" class="text-white" th:text="#{menu.settings}">Configurações</a></li>
+      <li class="list-group-item"><a th:href="@{/logout}" th:text="#{menu.logout}">Sair</a></li>
+    </ul>
+  </div>
+</div>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <button class="btn btn-outline-light me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu" aria-controls="offcanvasMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand" href="#" th:text="#{navbar.app}">Usuário Login App</a>
+    </div>
+</nav>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header text-center" th:text="#{settings.title}">Configurações</div>
+                <div class="card-body">
+                    <form method="post" th:action="@{/settings}">
+                        <div class="mb-3">
+                            <label for="preferredLanguage" class="form-label" th:text="#{settings.language}">Idioma padrão</label>
+                            <select class="form-select" id="preferredLanguage" name="preferredLanguage">
+                                <option value="pt" th:selected="${user.preferredLanguage} == 'pt'">Português</option>
+                                <option value="en" th:selected="${user.preferredLanguage} == 'en'">English</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100" th:text="#{settings.save}">Salvar</button>
+                        <div th:if="${param.success}" class="alert alert-success mt-3" th:text="#{settings.success}">Idioma atualizado com sucesso!</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

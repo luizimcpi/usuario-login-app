@@ -1,0 +1,58 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Gradle
+/.gradle/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Spring Boot
+spring.log
+
+# Test reports
+/test-output/
+/surefire-reports/
+/failsafe-reports/
+
+# Environment
+.env
+
+# Database
+*.h2.db
+*.mv.db
+*.db
+
+# Others
+node_modules/
+
+# Ignore application-local.properties (custom local config)
+application-local.properties
+target/
